@@ -1,0 +1,11 @@
+groups:
+  - name: infrastructure-alerts
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Monitoring target is down"
+          description: "Target {{ $labels.instance }} from job {{ $labels.job }} has been down for more than 1 minute."
